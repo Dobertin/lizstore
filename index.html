@@ -24,7 +24,6 @@
   <main class="container mx-auto px-6 py-8">
     <!-- Filtros Mejorados -->
     <section class="bg-white rounded-2xl shadow-xl p-6 mb-8">
-      
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
         <div class="relative">
           <input id="search" type="text" placeholder="Buscar productos..."
@@ -69,22 +68,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Paginación Mejorada -->
-    <nav class="flex justify-center items-center mb-8 gap-4">
-      <button id="prev" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl shadow-lg hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100">
-        ⬅️ Anterior
-      </button>
-      
-      <div class="px-4 py-2 bg-white rounded-lg shadow">
-        <span class="text-gray-600">Página </span>
-        <span id="paginaActual" class="font-bold text-pink-600">1</span>
-      </div>
-      
-      <button id="next" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl shadow-lg hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100">
-        Siguiente ➡️
-      </button>
-    </nav>
     
     <!-- Loading Spinner -->
     <div id="loading" class="hidden flex justify-center items-center py-12">
@@ -97,36 +80,42 @@
 
     <!-- Mensaje cuando no hay productos -->
     <div id="noProductos" class="hidden text-center py-12">
-      <div class="text-6xl mb-4">📭</div>
+      <div class="text-6xl mb-4">🔭</div>
       <h3 class="text-xl font-semibold text-gray-600 mb-2">No se encontraron productos</h3>
       <p class="text-gray-500">Intenta ajustar los filtros de búsqueda</p>
     </div>
 
-    <!-- Paginación Mejorada -->
-    <nav class="flex justify-center items-center mt-8 gap-4">
-      <button id="prev" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl shadow-lg hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100">
-        ⬅️ Anterior
+    <!-- Paginación Compacta -->
+    <nav class="flex justify-center items-center mt-8 gap-3">
+      <button id="prev" class="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg shadow hover:shadow-lg disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all">
+        ⬅️
       </button>
       
-      <div class="px-4 py-2 bg-white rounded-lg shadow">
-        <span class="text-gray-600">Página </span>
+      <div class="px-3 py-2 bg-white rounded-lg shadow text-sm">
+        <span class="text-gray-600">Pág. </span>
         <span id="paginaActual" class="font-bold text-pink-600">1</span>
       </div>
       
-      <button id="next" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl shadow-lg hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all transform hover:scale-105 disabled:hover:scale-100">
-        Siguiente ➡️
+      <button id="next" class="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg shadow hover:shadow-lg disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all">
+        ➡️
       </button>
     </nav>
   </main>
 
+  <!-- Botón Scroll to Top -->
+  <button id="scrollToTop" class="scroll-to-top bg-gradient-to-r from-pink-500 to-purple-500 text-white p-4 rounded-full shadow-lg hover:shadow-xl">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </button>
+
   <!-- Footer -->
   <footer class="bg-gray-800 text-white text-center py-6 mt-12">
     <p>Ubicanos en Galerias Virgen de Guadalupe Interior J -1 (Av Jorge Chavez 103 - Cercado).</p>
-    <p>&#35; 912558460 - &#35; 900316915</p>
+    <p># 912558460 - # 900316915</p>
     <p>Arequipa - Peru</p>
     <p>&copy; 2025 LizaChick Store. Todos los derechos reservados.</p>
   </footer>
-
   <!-- JavaScript Personalizado -->
   <script type="module" src="script.js"></script>
 </body>
