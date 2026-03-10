@@ -53,8 +53,12 @@
       next: document.getElementById("next"),
       clearFilters: document.getElementById("clearFilters"),
       paginaActual: document.getElementById("paginaActual"),
-      totalProductos: document.getElementById("totalProductos"),
-      scrollToTop: document.getElementById("scrollToTop")
+      totalPaginas: document.getElementById("totalPaginas"),
+      scrollToTop: document.getElementById("scrollToTop"),
+      menuToggle: document.getElementById("menuToggle"),
+      closeSidebar: document.getElementById("closeSidebar"),
+      sidebar: document.getElementById("sidebar"),
+      overlay: document.getElementById("overlay")
     };
 
     // =================================
@@ -298,7 +302,6 @@
       });
 
       elementos.productos.appendChild(fragment);
-      elementos.totalProductos.textContent = docsFiltrados.length;
       elementos.noProductos.classList.add("hidden");
       elementos.productos.classList.remove("hidden");
     }
@@ -321,7 +324,6 @@
       });
 
       elementos.productos.appendChild(fragment);
-      elementos.totalProductos.textContent = `${docs.length} de ${estado.productosBuffer.length}`;
       elementos.noProductos.classList.add("hidden");
       elementos.productos.classList.remove("hidden");
     }
@@ -339,7 +341,6 @@
     function mostrarProductosVacios() {
       elementos.productos.classList.add("hidden");
       elementos.noProductos.classList.remove("hidden");
-      elementos.totalProductos.textContent = "0";
     }
 
     function mostrarError() {
@@ -412,6 +413,9 @@
       elementos.prev.disabled = estado.paginaActual <= 1;
       elementos.next.disabled = cantidadDocs < CONFIG.PRODUCTOS_POR_PAGINA;
       elementos.paginaActual.textContent = estado.paginaActual;
+      // Para paginación normal (sin buffer), no podemos saber el total exacto
+      // así que mostramos "?" o un estimado
+      elementos.totalPaginas.textContent = cantidadDocs < CONFIG.PRODUCTOS_POR_PAGINA ? estado.paginaActual : "?";
     }
 
     function actualizarEstadoPaginacionBuffer() {
@@ -419,7 +423,8 @@
       
       elementos.prev.disabled = estado.paginaActual <= 1;
       elementos.next.disabled = estado.paginaActual >= totalPaginas;
-      elementos.paginaActual.textContent = `${estado.paginaActual} de ${totalPaginas}`;
+      elementos.paginaActual.textContent = estado.paginaActual;
+      elementos.totalPaginas.textContent = totalPaginas;
     }
 
     async function cargarProductos(direccion = "first") {
@@ -571,6 +576,39 @@
     });
 
     window.addEventListener('scroll', actualizarBotonScrollTop, { passive: true });
+
+    // =================================
+    //    MENÚ HAMBURGUESA
+    // =================================
+
+    function abrirSidebar() {
+      elementos.sidebar.classList.add('active');
+      elementos.overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarSidebar() {
+      elementos.sidebar.classList.remove('active');
+      elementos.overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    elementos.menuToggle.addEventListener('click', abrirSidebar);
+    elementos.closeSidebar.addEventListener('click', cerrarSidebar);
+    elementos.overlay.addEventListener('click', cerrarSidebar);
+
+    // Cerrar sidebar al cambiar el tamaño de pantalla a desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) {
+        cerrarSidebar();
+      }
+    });
+
+    // =================================
+    //    AÑO DINÁMICO EN FOOTER
+    // =================================
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     // =================================
     //    EVENT LISTENERS
