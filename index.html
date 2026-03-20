@@ -3,163 +3,747 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LizaChick-Store</title>
-  
+  <title>LizaChick Store | Perfumes y Cosméticos Originales en Arequipa</title>
+  <meta name="google-site-verification" content="oO8BfVzKzQwhhAW-Db7gKwy2M0t-q-4lAJsMxKafQKE" />
+  <meta name="description" content="Tienda de perfumes originales, cosméticos y cremas en Arequipa. Visítanos en Galerías Virgen de Guadalupe o contáctanos por WhatsApp. Envíos rápidos y los mejores precios.">
+  <meta name="keywords" content="perfumes arequipa, cosméticos arequipa, perfumes originales, maquillaje arequipa, cremas arequipa, lizachick store">
+  <meta name="author" content="LizaChick Store">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dobertin.github.io/lizstore/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LizaChick Store | Perfumes y Cosméticos Originales en Arequipa">
+  <meta property="og:description" content="Descubre los mejores perfumes, maquillaje y cremas originales en Arequipa. Precios inigualables y atención personalizada.">
+  <meta property="og:image" content="https://storage.googleapis.com/lizaimagenes/lizachick.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dobertin.github.io/lizstore/">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="LizaChick Store">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LizaChick Store | Perfumes y Cosméticos en Arequipa">
+  <meta name="twitter:description" content="Perfumes originales, maquillaje y cremas en Arequipa al mejor precio.">
+  <meta name="twitter:image" content="https://storage.googleapis.com/lizaimagenes/lizachick.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- CSS Personalizado -->
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --dark: #1a1a2e;
+      --cream: #faf8f5;
+      --rose: #c47c7c;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--cream);
+      color: var(--dark);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ---- NAV ---- */
+    .nav-link {
+      position: relative;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ---- HERO / SECCIÓN PRESENTACIÓN ---- */
+    #presentacion {
+      min-height: 92vh;
+      background: linear-gradient(135deg, #faf8f5 0%, #f3ede6 50%, #faf8f5 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #presentacion::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #presentacion::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,124,124,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .decorative-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .gold-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-image-placeholder {
+      background: linear-gradient(145deg, #f0e8df 0%, #e8d5c4 50%, #dfc9b5 100%);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+    .hero-image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 1px;
+      pointer-events: none;
+    }
+    .placeholder-icon {
+      font-size: 3rem;
+      opacity: 0.4;
+      margin-bottom: 0.5rem;
+    }
+    .placeholder-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9a8070;
+      opacity: 0.7;
+    }
+
+    /* ---- SECCIÓN PRODUCTOS ---- */
+    #productos-preview {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #productos-preview::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .btn-catalogo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, #b8894f 100%);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-catalogo::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-catalogo:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.4); }
+    .btn-catalogo:hover::before { left: 100%; }
+
+    .products-image-placeholder {
+      background: linear-gradient(145deg, #2a2a42 0%, #1e1e35 100%);
+      border-radius: 2px;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(201,169,110,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .products-image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(201,169,110,0.15);
+      pointer-events: none;
+    }
+
+    /* ---- DIVISOR DORADO ---- */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 1rem;
+    }
+    .section-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,169,110,0.4));
+    }
+    .section-divider-line.rev {
+      background: linear-gradient(to left, transparent, rgba(201,169,110,0.4));
+    }
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ---- UBICACIÓN ---- */
+    #ubicacion {
+      background: var(--cream);
+    }
+    .map-wrapper {
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    /* ---- CONTACTO / FORMULARIO ---- */
+    #contacto {
+      background: linear-gradient(135deg, #f5f0ea 0%, #faf8f5 100%);
+    }
+
+    .form-field {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7a6a5a;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #ddd3c5;
+      border-radius: 2px;
+      background: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: var(--dark);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-hint {
+      font-size: 0.73rem;
+      color: #9a8a7a;
+      margin-top: 5px;
+      font-style: italic;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--dark) 0%, #2a2a45 100%);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(26,26,46,0.2);
+    }
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #2a2a45 0%, var(--gold) 100%);
+      box-shadow: 0 6px 25px rgba(201,169,110,0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ---- FOOTER ---- */
+    footer a { color: var(--gold-light); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--gold); }
+
+    /* ---- ANIMACIONES ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ---- MOBILE NAV OVERLAY ---- */
+    #mobileMenu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,26,46,0.97);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    #mobileMenu.open { display: flex; }
+    #mobileMenu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: #fff;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    #mobileMenu a:hover { color: var(--gold); }
+
+    /* ---- FEATURE PILLS ---- */
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #7a6050;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(4px);
+    }
+  </style>
 </head>
-<body class="bg-white min-h-screen">
-  <!-- Header -->
-  <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
-    <div class="container mx-auto px-6 py-4">
-      <div class="flex items-center justify-between">
-        <!-- Botón Hamburguesa (solo visible en móvil) -->
-        <button id="menuToggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
-          <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png"
+             alt="LizaChick Store - Perfumes y cosméticos en Arequipa"
+             class="h-10 w-10 object-contain">
+        <div>
+          <p class="font-semibold text-gray-800 leading-tight" style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">LizaChick</p>
+          <p class="text-xs text-gray-400 leading-none tracking-widest uppercase">Store</p>
+        </div>
+      </a>
+
+      <!-- Nav Desktop -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#presentacion" class="nav-link">Inicio</a>
+        <a href="#productos-preview" class="nav-link">Productos</a>
+        <a href="#ubicacion" class="nav-link">Ubicación</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <!-- WhatsApp CTA + Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/+51912558460" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white bg-green-500 hover:bg-green-600 px-4 py-2 rounded-full transition-all">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+          </svg>
+          WhatsApp
+        </a>
+        <button id="hamburger" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Menú">
+          <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        
-        <!-- Logo y Título -->
-        <div class="flex items-center gap-4">
-          <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png" 
-               alt="LizaChick Logo" 
-               class="h-12 w-12 object-contain">
-          <div>
-            <h1 class="text-2xl font-bold text-gray-800">LizaChick Store</h1>
-            <p class="text-sm text-gray-500">Productos disponibles</p>
-          </div>
-        </div>
-        
-        <div class="w-10 lg:hidden"></div> <!-- Espaciador para centrar en móvil -->
       </div>
     </div>
   </header>
 
-  <div class="flex">
-    <!-- Sidebar (Menú de Filtros) -->
-    <aside id="sidebar" class="sidebar bg-white border-r border-gray-200 fixed lg:sticky top-0 h-screen overflow-y-auto z-40 transition-transform duration-300 transform -translate-x-full lg:translate-x-0">
-      <div class="p-6 pt-20 lg:pt-6">
-        <div class="flex items-center justify-between mb-6 lg:hidden">
-          <h2 class="text-lg font-semibold text-gray-800">Filtros</h2>
-          <button id="closeSidebar" class="p-2 rounded-lg hover:bg-gray-100">
-            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-        
-        <h2 class="text-lg font-semibold text-gray-800 mb-4 hidden lg:block">Filtros</h2>
-        
-        <!-- Búsqueda -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">🔍 Buscar</label>
-          <input id="search" type="text" placeholder="Buscar productos..."
-            class="w-full p-3 border border-gray-300 rounded-lg focus:border-gray-400 focus:ring-2 focus:ring-gray-100 transition-all text-sm" />
-        </div>
-
-        <!-- Categoría -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">📦 Categoría</label>
-          <select id="categoria" class="w-full p-3 border border-gray-300 rounded-lg focus:border-gray-400 focus:ring-2 focus:ring-gray-100 transition-all text-sm">
-            <option value="">Todas las categorías</option>
-          </select>
-        </div>
-
-        <!-- Marca -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">🏷️ Marca</label>
-          <select id="marca" class="w-full p-3 border border-gray-300 rounded-lg focus:border-gray-400 focus:ring-2 focus:ring-gray-100 transition-all text-sm">
-            <option value="">Todas las marcas</option>
-          </select>
-        </div>
-
-        <!-- Género -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">👥 Género</label>
-          <select id="genero" class="w-full p-3 border border-gray-300 rounded-lg focus:border-gray-400 focus:ring-2 focus:ring-gray-100 transition-all text-sm">
-            <option value="">Todos los géneros</option>
-          </select>
-        </div>
-
-        <!-- Ordenar por precio -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-2">💰 Ordenar por precio</label>
-          <select id="orden" class="w-full p-3 border border-gray-300 rounded-lg focus:border-gray-400 focus:ring-2 focus:ring-gray-100 transition-all text-sm">
-            <option value="asc">Menor a mayor</option>
-            <option value="desc">Mayor a menor</option>
-          </select>
-        </div>
-        
-        <!-- Botón Limpiar Filtros -->
-        <button id="clearFilters" class="w-full px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors text-sm font-medium">
-          🗑️ Limpiar filtros
-        </button>
-      </div>
-    </aside>
-
-    <!-- Overlay para móvil -->
-    <div id="overlay" class="overlay fixed inset-0 bg-black bg-opacity-50 z-30 hidden lg:hidden"></div>
-
-    <!-- Contenido Principal -->
-    <main class="flex-1 min-w-0">
-      <div class="container mx-auto px-4 sm:px-6 py-8">
-        <!-- Loading Spinner -->
-        <div id="loading" class="hidden flex justify-center items-center py-12">
-          <div class="loading-spinner"></div>
-          <span class="ml-3 text-gray-600">Cargando productos...</span>
-        </div>
-
-        <!-- Grid de Productos -->
-        <section id="productos" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-6 mb-8"></section>
-
-        <!-- Mensaje cuando no hay productos -->
-        <div id="noProductos" class="hidden text-center py-12">
-          <div class="text-6xl mb-4">🔭</div>
-          <h3 class="text-xl font-semibold text-gray-600 mb-2">No se encontraron productos</h3>
-          <p class="text-gray-500">Intenta ajustar los filtros de búsqueda</p>
-        </div>
-
-        <!-- Paginación Mejorada -->
-        <nav class="flex justify-center items-center mt-8 gap-3">
-          <button id="prev" class="px-5 py-2.5 bg-gray-700 text-white rounded-lg shadow hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all text-sm font-medium">
-            ⬅️ Anterior
-          </button>
-          
-          <div class="px-4 py-2.5 bg-gray-50 rounded-lg border border-gray-200 text-sm">
-            <span class="text-gray-600">Página </span>
-            <span id="paginaActual" class="font-bold text-gray-800">1</span>
-            <span class="text-gray-600"> de </span>
-            <span id="totalPaginas" class="font-bold text-gray-800">1</span>
-          </div>
-          
-          <button id="next" class="px-5 py-2.5 bg-gray-700 text-white rounded-lg shadow hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all text-sm font-medium">
-            Siguiente ➡️
-          </button>
-        </nav>
-      </div>
-    </main>
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" role="dialog" aria-modal="true">
+    <button id="closeMenu" class="absolute top-5 right-6 text-white/60 hover:text-white" aria-label="Cerrar menú">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <a href="#presentacion" onclick="closeMobileMenu()">Inicio</a>
+    <a href="#productos-preview" onclick="closeMobileMenu()">Productos</a>
+    <a href="#ubicacion" onclick="closeMobileMenu()">Ubicación</a>
+    <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+    <a href="https://wa.me/+51912558460" target="_blank" rel="noopener" style="font-size:1rem; color:#4ade80;">
+      📱 WhatsApp
+    </a>
   </div>
 
+  <main>
+
+    <!-- ===== SECCIÓN 1: PRESENTACIÓN ===== -->
+    <section id="presentacion" class="pt-20 flex items-center">
+      <div class="max-w-6xl mx-auto px-6 py-16 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+          <!-- Columna Imagen -->
+          <div class="reveal-left order-2 lg:order-1">
+            <img src="https://storage.googleapis.com/lizaimagenes/presentacion.jpg"
+                 alt="LizaChick Store - Perfumes y cosméticos en Arequipa">
+          
+          </div>
+
+          <!-- Columna Texto -->
+          <div class="order-1 lg:order-2 reveal-right flex flex-col justify-center">
+            <span class="gold-tag mb-5">Arequipa, Perú</span>
+
+            <h1 class="mb-4 leading-tight" style="font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight:300; color: var(--dark);">
+              Tu fragancia<br>
+              <em style="font-style:italic; color: var(--rose);">perfecta</em>
+              <span style="color: var(--gold);"> te espera</span>
+            </h1>
+
+            <div class="decorative-line mb-5"></div>
+
+            <p class="text-gray-600 leading-relaxed mb-4" style="font-size:1rem;">
+              En <strong style="color: var(--dark);">LizaChick Store</strong> encontrarás una cuidada selección de perfumes 
+              <em>100% originales</em>, maquillaje y cremas de las marcas más reconocidas del mundo, 
+              todo al mejor precio de Arequipa.
+            </p>
+            <p class="text-gray-500 leading-relaxed mb-6" style="font-size:0.92rem;">
+              Llevamos años ayudando a nuestros clientes a encontrar el aroma que mejor los representa. 
+              Desde fragancias clásicas hasta las tendencias más actuales — aquí las tienes todas.
+            </p>
+
+            <!-- Pills de características -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="feature-pill">✨ 100% Originales</span>
+              <span class="feature-pill">🚀 Envíos rápidos</span>
+              <span class="feature-pill">💬 Asesoría personalizada</span>
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+              <a href="productos.html" class="btn-catalogo">
+                Ver catálogo
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+              <a href="#contacto"
+                 class="inline-flex items-center gap-2 px-8 py-4 border border-gray-300 text-gray-700 text-xs font-semibold uppercase tracking-widest rounded-sm hover:border-yellow-700 hover:text-yellow-700 transition-all">
+                Contáctanos
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN 2: PRODUCTOS ===== -->
+    <section id="productos-preview" class="py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+          <!-- Columna Izquierda: CTA -->
+          <div class="reveal flex flex-col justify-center">
+            <div class="section-divider">
+              <div class="section-divider-line rev" style="background: linear-gradient(to right, transparent, rgba(201,169,110,0.4));"></div>
+              <span class="section-number">02</span>
+            </div>
+
+            <h2 class="mb-4 leading-tight text-white" style="font-size: clamp(2rem, 4vw, 3rem); font-weight:300;">
+              Explora nuestro<br>
+              <em style="color: var(--gold);">catálogo completo</em>
+            </h2>
+
+            <p class="mb-3 leading-relaxed" style="color: rgba(255,255,255,0.65); font-size:0.95rem;">
+              Cientos de productos disponibles: perfumes para hombre y mujer, 
+              sets de regalo, maquillaje profesional y cremas hidratantes.
+            </p>
+            <p class="mb-8 leading-relaxed" style="color: rgba(255,255,255,0.5); font-size:0.88rem;">
+              Filtra por marca, categoría o precio y encuentra exactamente lo que buscas — 
+              con stock actualizado en tiempo real.
+            </p>
+
+            <!-- Estadísticas -->
+            <div class="grid grid-cols-3 gap-4 mb-10">
+              <div class="text-center p-4 rounded" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,110,0.15);">
+                <p class="serif font-light" style="font-size:1.8rem; color: var(--gold);">+100</p>
+                <p class="text-xs uppercase tracking-widest" style="color: rgba(255,255,255,0.4);">Perfumes</p>
+              </div>
+              <div class="text-center p-4 rounded" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,110,0.15);">
+                <p class="serif font-light" style="font-size:1.8rem; color: var(--gold);">+30</p>
+                <p class="text-xs uppercase tracking-widest" style="color: rgba(255,255,255,0.4);">Marcas</p>
+              </div>
+              <div class="text-center p-4 rounded" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,110,0.15);">
+                <p class="serif font-light" style="font-size:1.8rem; color: var(--gold);">★ 5</p>
+                <p class="text-xs uppercase tracking-widest" style="color: rgba(255,255,255,0.4);">Calificación</p>
+              </div>
+            </div>
+
+            <a href="productos.html" class="btn-catalogo self-start">
+              Ver todos los productos
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Columna Derecha: Imagen referencial -->
+          <div class="reveal-right">            
+            <img src="https://storage.googleapis.com/lizaimagenes/Productos.jpg"
+                 alt="LizaChick Store - Perfumes y cosméticos en Arequipa">
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN 3 & 4: UBICACIÓN + CONTACTO ===== -->
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+
+      <!-- UBICACIÓN -->
+      <section id="ubicacion" class="py-16 lg:py-24 px-6 lg:px-12 xl:px-16">
+        <div class="max-w-lg mx-auto lg:mx-0 lg:ml-auto lg:max-w-xl">
+          <div class="section-divider mb-1">
+            <span class="section-number">03</span>
+            <div class="section-divider-line"></div>
+          </div>
+          <h2 class="mb-2 reveal" style="font-size:clamp(1.8rem,3vw,2.6rem); font-weight:300; color:var(--dark);">
+            Encuéntranos
+          </h2>
+          <p class="text-gray-500 mb-6 reveal text-sm leading-relaxed">
+            Visítanos en el corazón de Arequipa. Estamos en <strong class="text-gray-700">Galerías Virgen de Guadalupe, Interior J-1</strong> — Av. Jorge Chávez 103, Cercado.
+          </p>
+
+          <div class="map-wrapper reveal mb-6">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3194.511833916745!2d-71.53212852567687!3d-16.402778638228337!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91424b33010393b3%3A0xcacde5ffc46e3267!2slizachik!5e1!3m2!1ses-419!2spe!4v1774001021192!5m2!1ses-419!2spe"
+              width="100%" height="300" style="border:0; display:block;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Ubicación LizaChick Store en Arequipa">
+            </iframe>
+          </div>
+
+          <!-- Info de contacto rápido -->
+          <div class="space-y-3 reveal">
+            <div class="flex items-center gap-3 text-sm text-gray-600">
+              <span class="text-lg">📍</span>
+              <span>Galerías Virgen de Guadalupe, Int. J-1, Av. Jorge Chávez 103, Cercado — Arequipa</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-gray-600">
+              <span class="text-lg">📞</span>
+              <a href="tel:+51912558460" class="hover:text-yellow-700 transition-colors font-medium">912 558 460</a>
+              <span class="text-gray-300">|</span>
+              <a href="tel:+51900316915" class="hover:text-yellow-700 transition-colors font-medium">900 316 915</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="py-16 lg:py-24 px-6 lg:px-12 xl:px-16 border-t lg:border-t-0 lg:border-l border-gray-200">
+        <div class="max-w-lg mx-auto lg:mx-0 lg:mr-auto">
+          <div class="section-divider mb-1">
+            <span class="section-number">04</span>
+            <div class="section-divider-line"></div>
+          </div>
+          <h2 class="mb-2 reveal" style="font-size:clamp(1.8rem,3vw,2.6rem); font-weight:300; color:var(--dark);">
+            Escríbenos
+          </h2>
+          <p class="text-gray-500 mb-7 reveal text-sm leading-relaxed">
+            ¿Tienes alguna pregunta o quieres hacer un pedido especial? Completa el formulario y te respondemos a la brevedad.
+          </p>
+
+          <form action="https://formspree.io/f/xwvrzpgq" method="POST" target="_top" class="reveal">
+            <div class="form-field">
+              <label class="form-label" for="name">Nombre</label>
+              <input class="form-input" id="name" name="name" type="text" placeholder="Tu nombre completo" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="email">Correo electrónico <span style="color:var(--rose);">*</span></label>
+              <input class="form-input" id="email" name="email" type="email" placeholder="correo@ejemplo.com" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="message">Mensaje</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="¿En qué podemos ayudarte?"></textarea>
+              <p class="form-hint">Generalmente respondemos en 1-2 días hábiles.</p>
+            </div>
+            <button class="btn-submit" type="submit">Enviar mensaje →</button>
+          </form>
+        </div>
+      </section>
+
+    </div><!-- fin grid ubicacion+contacto -->
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background: var(--dark);" class="text-white py-10 mt-0">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png" alt="LizaChick Store" class="h-9 w-9 object-contain opacity-80">
+          <div>
+            <p class="font-semibold leading-tight" style="font-family:'Cormorant Garamond',serif;">LizaChick Store</p>
+            <p class="text-xs" style="color:rgba(255,255,255,0.35); letter-spacing:0.1em;">Arequipa, Perú</p>
+          </div>
+        </div>
+        <div class="text-center text-sm" style="color:rgba(255,255,255,0.45);">
+          <p>Galerías Virgen de Guadalupe, Int. J-1 — Av. Jorge Chávez 103, Cercado</p>
+          <p class="mt-1">
+            <a href="tel:+51912558460">912 558 460</a>
+            <span class="mx-2 opacity-30">|</span>
+            <a href="tel:+51900316915">900 316 915</a>
+          </p>
+        </div>
+        <p class="text-xs" style="color:rgba(255,255,255,0.3);">&copy; <span id="currentYear"></span> LizaChick Store</p>
+      </div>
+    </div>
+  </footer>
+
   <!-- Botón Scroll to Top -->
-  <button id="scrollToTop" class="scroll-to-top bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-800 hover:shadow-xl">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <button id="scrollToTop" class="scroll-to-top bg-gray-800 text-white p-3 rounded-full shadow-lg hover:bg-yellow-700">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
     </svg>
   </button>
 
-  <!-- Footer -->
-  <footer class="bg-gray-800 text-white text-center py-6 mt-12">
-    <p class="mb-2">Ubicanos en Galerias Virgen de Guadalupe Interior J-1 (Av Jorge Chavez 103 - Cercado).</p>
-    <p class="mb-2"># 912558460 - # 900316915</p>
-    <p class="mb-2">Arequipa - Perú</p>
-    <p>&copy; <span id="currentYear"></span> LizaChick Store. Todos los derechos reservados.</p>
-  </footer>
-  
-  <!-- JavaScript Personalizado -->
-  <script type="module" src="script.js"></script>
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "LizaChick Store",
+    "description": "Tienda de perfumes originales, cosméticos y cremas en Arequipa, Perú.",
+    "url": "https://dobertin.github.io/lizstore/",
+    "logo": "https://storage.googleapis.com/lizaimagenes/lizachick.png",
+    "image": "https://storage.googleapis.com/lizaimagenes/lizachick.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Jorge Chávez 103, Galerías Virgen de Guadalupe Int. J-1",
+      "addressLocality": "Arequipa",
+      "addressRegion": "Arequipa",
+      "addressCountry": "PE"
+    },
+    "telephone": ["+51912558460", "+51900316915"],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -16.402778,
+      "longitude": -71.532128
+    },
+    "priceRange": "S/",
+    "currenciesAccepted": "PEN",
+    "paymentAccepted": "Efectivo, Transferencia",
+    "sameAs": [
+      "https://wa.me/51912558460"
+    ]
+  }
+  </script>
+
+  <script>
+    // Año dinámico
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Scroll to top
+    const scrollBtn = document.getElementById('scrollToTop');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+    closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
