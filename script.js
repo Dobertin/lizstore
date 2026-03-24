@@ -254,15 +254,16 @@
             </button>
           </div>
 
-          ${stock !== undefined ? `
-            <div class="stock-indicator ${stockClass} text-xs text-gray-500 border-l-2 border-gray-300 pl-3">
-              📦 Stock: ${stockText}
-            </div>
-          ` : ''}
         </div>
       `;
-
+      
       return card;
+      
+          // ${stock !== undefined ? `
+          //   <div class="stock-indicator ${stockClass} text-xs text-gray-500 border-l-2 border-gray-300 pl-3">
+          //     📦 Stock: ${stockText}
+          //   </div>
+          // ` : ''}
     }
 
     async function renderizarProductos(docs) {
