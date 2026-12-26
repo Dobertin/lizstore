@@ -70,8 +70,8 @@ function tarjeta(p) {
   const enCarrito = carrito.get(p.id)?.cantidad || 0;
 
   const imagen = crear("img", { alt: "", loading: "lazy", className: "w-full h-32 object-cover bg-gray-100" });
-  imagen.onerror = () => { imagen.onerror = null; imagen.removeAttribute("src"); };
-  if (p.imagenUrl) imagen.src = p.imagenUrl;
+  imagen.onerror = () => { imagen.onerror = null; imagen.src = "sin-imagen.svg"; };
+  imagen.src = p.imagenUrl || "sin-imagen.svg";
 
   const boton = crear("button", {
     type: "button",

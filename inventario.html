@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario | LizaChick Store</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: 'Jost', sans-serif; }
+    h1, h2 { font-family: 'Cormorant Garamond', serif; }
+    .campo { width: 100%; padding: .65rem .75rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; }
+    .campo:focus { border-color: #6b7280; box-shadow: 0 0 0 3px #f3f4f6; }
+    label .campo { margin-top: .25rem; }
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+  <div id="verificando" class="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-600">
+    <div class="loading-spinner"></div>
+    <p id="verificandoTexto">Verificando acceso...</p>
+  </div>
+
+  <div id="contenido" class="hidden">
+    <header class="sticky top-0 z-30 border-b border-gray-200 shadow-sm">
+      <div class="container mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-3">
+        <a href="acceso.html" class="flex items-center gap-3 min-w-0">
+          <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png" alt="" class="h-10 w-10 object-contain">
+          <h1 class="text-xl font-semibold">Inventario</h1>
+        </a>
+        <button id="nuevo" disabled class="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg text-sm font-medium whitespace-nowrap">➕ Nuevo producto</button>
+      </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl px-4 py-5">
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" aria-label="Filtros">
+        <input id="search" type="search" placeholder="🔍 Buscar producto..." aria-label="Buscar producto" class="campo col-span-2 md:col-span-1">
+        <select id="categoria" aria-label="Categoría" class="campo"></select>
+        <select id="marca" aria-label="Marca" class="campo"></select>
+        <select id="ver" aria-label="Mostrar" class="campo col-span-2 md:col-span-1">
+          <option value="">Todos los productos</option>
+          <option value="agotados">Agotados</option>
+          <option value="sinFoto">Sin foto</option>
+          <option value="ocultos">Ocultos</option>
+        </select>
+      </section>
+      <div class="flex justify-between mb-3 text-sm text-gray-600">
+        <span id="cantidad"></span>
+        <button id="abrirRenombrar" disabled class="underline hover:text-gray-900">Renombrar categoría o marca</button>
+      </div>
+      <section id="lista" class="grid md:grid-cols-2 gap-2"></section>
+      <p id="estadoLista" class="text-center text-gray-500 py-10">Cargando productos...</p>
+      <button id="verMas" class="hidden mx-auto mt-6 px-6 py-3 bg-white border border-gray-300 hover:bg-gray-100 rounded-lg text-sm font-medium">Ver más productos</button>
+    </main>
+  </div>
+
+  <dialog id="editor" class="w-full max-w-lg rounded-2xl p-0 shadow-xl" aria-labelledby="tituloEditor">
+    <form id="formProducto" class="p-5 text-sm">
+      <h2 id="tituloEditor" class="text-2xl font-semibold mb-4"></h2>
+      <div class="flex items-center gap-4 mb-4">
+        <img id="vistaFoto" src="sin-imagen.svg" alt="Foto del producto" class="w-24 h-24 object-cover rounded-lg bg-gray-100 border border-gray-200">
+        <label class="flex-1 min-w-0">Foto (opcional)
+          <input id="foto" type="file" accept="image/*" class="block w-full mt-1 text-xs">
+          <span class="text-xs text-gray-500">Se reduce automáticamente antes de subirla.</span>
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="col-span-2">Nombre *<input name="nombre" class="campo" required maxlength="150" autocomplete="off"></label>
+        <label>Categoría *<input name="categoriaNombre" class="campo" required maxlength="60" list="listaCategorias" autocomplete="off"></label>
+        <label>Marca *<input name="marcaNombre" class="campo" required maxlength="60" list="listaMarcas" autocomplete="off"></label>
+        <label>Precio de venta S/ *<input name="precioVenta" type="number" min="0.01" step="0.01" class="campo" required></label>
+        <label>Precio de catálogo S/<input name="precioCatalogo" type="number" min="0" step="0.01" class="campo" placeholder="Opcional"></label>
+        <label>Stock *<input name="stock" type="number" min="0" step="1" class="campo" required></label>
+        <label>Capacidad<input name="capacidad" class="campo" maxlength="40" placeholder="Ej.: 50 ml"></label>
+        <label>Género<input name="genero" class="campo" maxlength="40" list="listaGeneros" autocomplete="off"></label>
+        <label>Familia olfativa<input name="familiaOlfativa" class="campo" maxlength="80"></label>
+        <label class="col-span-2">Descripción<textarea name="descripcion" class="campo" rows="3" maxlength="1500"></textarea></label>
+        <label class="col-span-2 flex items-center gap-2"><input name="estado" type="checkbox" class="w-5 h-5"> Mostrar en la tienda y en ventas</label>
+      </div>
+      <datalist id="listaCategorias"></datalist><datalist id="listaMarcas"></datalist><datalist id="listaGeneros"></datalist>
+      <p id="errorEditor" role="alert" class="hidden mt-4 p-3 bg-red-50 text-red-700 rounded-lg"></p>
+      <div class="flex gap-3 mt-5">
+        <button type="button" id="cancelarEditor" class="px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium">Cancelar</button>
+        <button type="submit" id="guardar" class="flex-1 px-4 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-medium">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="renombrar" class="w-full max-w-md rounded-2xl p-0 shadow-xl" aria-labelledby="tituloRenombrar">
+    <form id="formRenombrar" class="p-5 text-sm space-y-3">
+      <h2 id="tituloRenombrar" class="text-2xl font-semibold">Renombrar categoría o marca</h2>
+      <p class="text-gray-600">Cambia el nombre en todos sus productos. Si escribes uno que ya existe, se unen.</p>
+      <label class="block">Qué cambiar<select id="campoRenombrar" class="campo"><option value="marcaNombre">Marca</option><option value="categoriaNombre">Categoría</option></select></label>
+      <label class="block">Nombre actual<select id="valorAnterior" class="campo"></select></label>
+      <label class="block">Nombre nuevo<input id="valorNuevo" class="campo" required maxlength="60" autocomplete="off"></label>
+      <p id="errorRenombrar" role="alert" class="hidden p-3 bg-red-50 text-red-700 rounded-lg"></p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" id="cancelarRenombrar" class="px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium">Cancelar</button>
+        <button type="submit" id="confirmarRenombrar" class="flex-1 px-4 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-medium"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" role="status" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 bg-gray-900 text-white text-sm rounded-lg shadow-lg"></div>
+
+  <script type="module" src="inventario.js"></script>
+</body>
+</html>

@@ -14,9 +14,8 @@ Es HTML, CSS y JavaScript sin compilación, publicado con GitHub Pages desde la 
 | `productos.html` | Catálogo con búsqueda, filtros y consulta por WhatsApp | Todos |
 | `acceso.html` | Ingreso con Google y menú interno. No está enlazada desde la tienda | Personal registrado |
 | `ventas.html` | Carrito, registro de venta y nota por WhatsApp | Vendedor y administrador |
+| `inventario.html` | Agregar y editar productos, fotos, y renombrar categorías o marcas | Administrador |
 | `reportes.html` | Totales por día, semana y mes, historial y anulaciones | Vendedor y administrador; solo el administrador anula |
-
-Pendiente: pantalla para agregar productos con imagen opcional.
 
 ## Archivos de código
 
@@ -25,7 +24,9 @@ Pendiente: pantalla para agregar productos con imagen opcional.
 | `auth.js` | Conexión a Firebase, sesión y roles. `protegerPagina()` cierra las páginas internas |
 | `catalogo.js` | Lectura de productos con copia en el navegador, filtros |
 | `ventas-datos.js` | Registrar, leer, resumir y anular ventas |
-| `script.js`, `ventas.js`, `reportes.js` | Interfaz de productos, ventas y reportes |
+| `productos-datos.js` | Crear y editar productos, renombrar categorías y marcas |
+| `imagenes.js` | Reducir fotos (máximo 1000 px) y subirlas a Storage |
+| `script.js`, `ventas.js`, `reportes.js`, `inventario.js` | Interfaz de cada página |
 | `firestore.rules`, `storage.rules` | Reglas de seguridad |
 
 La configuración de Firebase está en `auth.js` y `script.js`; si cambia, hay que actualizar ambos. No es secreta: la protección la dan las reglas. No subas al repositorio claves de cuentas de servicio.
@@ -64,7 +65,11 @@ Nadie puede borrar productos ni ventas desde la web.
 
 **Quitar un acceso:** cambia `activo` a `false`.
 
-**Editar un producto desde la consola:** quien ya abrió la web ese día verá el cambio al día siguiente. Para que se vea antes, cambia también `actualizado` (timestamp) a la hora actual.
+**Retirar un producto:** en Inventario, desmarca "Mostrar en la tienda y en ventas". No se borra, para conservar el historial.
+
+**Unir categorías o marcas repetidas:** en Inventario → "Renombrar categoría o marca", escribe el nombre que debe quedar.
+
+**Editar un producto desde la consola** (mejor hacerlo en Inventario)**:** quien ya abrió la web ese día verá el cambio al día siguiente. Para que se vea antes, cambia también `actualizado` (timestamp) a la hora actual.
 
 ## Reglas de negocio
 

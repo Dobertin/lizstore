@@ -48,8 +48,8 @@ function conLimite(promesa, ms) {
   ]);
 }
 
-// Devuelve los productos activos.
-export async function cargarCatalogo(db) {
+// Devuelve los productos visibles, o todos con incluirOcultos.
+export async function cargarCatalogo(db, { incluirOcultos = false } = {}) {
   const hoy = new Date().toDateString();
   const referencia = collection(db, "productos");
   let copia = leerCopia();
@@ -68,7 +68,7 @@ export async function cargarCatalogo(db) {
     if (!copia) throw error;
     console.warn("Se muestra el catálogo guardado:", error);
   }
-  return copia.productos.filter(p => p.estado !== false);
+  return copia.productos.filter(p => incluirOcultos || p.estado !== false);
 }
 
 const normalizar = (texto) =>
