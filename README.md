@@ -21,7 +21,10 @@ Es HTML, CSS y JavaScript sin compilación, publicado con GitHub Pages desde la 
 
 | Archivo | Contenido |
 |---|---|
-| `auth.js` | Conexión a Firebase, sesión y roles. `protegerPagina()` cierra las páginas internas |
+| `firebase.js` | Configuración y conexión a Firebase |
+| `portada.js` | Carrusel "Recién llegados" de la portada |
+| `styles.css` | Estilos compartidos y paleta de colores, tomada del logo |
+| `auth.js` | Sesión y roles. `protegerPagina()` cierra las páginas internas |
 | `catalogo.js` | Lectura de productos con copia en el navegador, filtros |
 | `ventas-datos.js` | Registrar, leer, resumir y anular ventas |
 | `productos-datos.js` | Crear y editar productos, renombrar categorías y marcas |
@@ -29,7 +32,7 @@ Es HTML, CSS y JavaScript sin compilación, publicado con GitHub Pages desde la 
 | `script.js`, `ventas.js`, `reportes.js`, `inventario.js` | Interfaz de cada página |
 | `firestore.rules`, `storage.rules` | Reglas de seguridad |
 
-La configuración de Firebase está en `auth.js` y `script.js`; si cambia, hay que actualizar ambos. No es secreta: la protección la dan las reglas. No subas al repositorio claves de cuentas de servicio.
+La configuración de Firebase está en `firebase.js`. No es secreta: la protección la dan las reglas. No subas al repositorio claves de cuentas de servicio.
 
 ## Configuración de Firebase
 

@@ -1,22 +1,13 @@
 // Sesión y permisos del personal. Lo usan acceso.html y las páginas internas.
 // La seguridad real está en las reglas de Firestore; esto solo controla qué se muestra.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc }
+import { doc, getDoc }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { app, db } from "./firebase.js";
 
-export const app = initializeApp({
-  apiKey: "AIzaSyC_QWs7nybX_NDTW51UvAgSXV4kmIagw2Q",
-  authDomain: "lizaventas-267bb.firebaseapp.com",
-  projectId: "lizaventas-267bb",
-  storageBucket: "lizaventas-267bb.firebasestorage.app",
-  messagingSenderId: "622337953195",
-  appId: "1:622337953195:web:e2ea054eb6d3d9b4c9d6ee"
-});
-
+export { app, db };
 export const auth = getAuth(app);
-export const db = getFirestore(app);
 
 const ROLES = ["admin", "vendedor"];
 
