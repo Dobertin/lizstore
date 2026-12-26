@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes | LizaChick Store</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --serie: #2a78d6; }
+    body { font-family: 'Jost', sans-serif; }
+    h1, h2 { font-family: 'Cormorant Garamond', serif; }
+    .campo { padding: .65rem .75rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; }
+    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1rem; }
+    .periodo[aria-pressed="true"] { background: #1f2937; color: #fff; }
+    .columna { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+    .columna i { display: block; width: 100%; max-width: 24px; background: var(--serie); border-radius: 4px 4px 0 0; }
+    .columna:hover i, .columna:focus i { filter: brightness(1.2); }
+    .columna:hover, .columna:focus { background: #f3f4f6; outline: none; }
+    .barra { height: 12px; background: var(--serie); border-radius: 0 4px 4px 0; min-width: 2px; }
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+  <div id="verificando" class="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-600">
+    <div class="loading-spinner"></div>
+    <p id="verificandoTexto">Verificando acceso...</p>
+  </div>
+
+  <div id="contenido" class="hidden">
+    <header class="sticky top-0 z-30 border-b border-gray-200 shadow-sm">
+      <div class="container mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-3">
+        <a href="acceso.html" class="flex items-center gap-3 min-w-0">
+          <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png" alt="" class="h-10 w-10 object-contain">
+          <div class="min-w-0">
+            <h1 class="text-xl font-semibold leading-tight">Reportes</h1>
+            <p id="usuario" class="text-xs text-gray-500 truncate"></p>
+          </div>
+        </a>
+        <a href="ventas.html" class="px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg text-sm font-medium">🛒 Vender</a>
+      </div>
+    </header>
+
+    <main class="container mx-auto max-w-5xl px-4 py-5">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <div class="inline-flex border border-gray-300 rounded-lg overflow-hidden bg-white text-sm font-medium" role="group" aria-label="Periodo">
+          <button class="periodo px-4 py-2.5" data-periodo="dia" aria-pressed="true">Día</button>
+          <button class="periodo px-4 py-2.5 border-l border-gray-300" data-periodo="semana" aria-pressed="false">Semana</button>
+          <button class="periodo px-4 py-2.5 border-l border-gray-300" data-periodo="mes" aria-pressed="false">Mes</button>
+        </div>
+        <input id="fecha" type="date" aria-label="Fecha" class="campo text-sm">
+        <button id="actualizar" class="text-sm underline text-gray-600 hover:text-gray-900">Actualizar</button>
+      </div>
+      <p id="rango" class="text-sm text-gray-500 mb-4"></p>
+      <p id="error" role="alert" class="hidden mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg"></p>
+
+      <div id="datos" aria-live="polite">
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4" aria-label="Resumen">
+          <div class="panel"><p class="text-sm text-gray-500">Total vendido</p><p id="kpiTotal" class="text-2xl font-semibold">–</p></div>
+          <div class="panel"><p class="text-sm text-gray-500">Ventas</p><p id="kpiCantidad" class="text-2xl font-semibold">–</p></div>
+          <div class="panel"><p class="text-sm text-gray-500">Promedio por venta</p><p id="kpiPromedio" class="text-2xl font-semibold">–</p></div>
+          <div class="panel"><p class="text-sm text-gray-500">Anuladas</p><p id="kpiAnuladas" class="text-2xl font-semibold">–</p></div>
+        </section>
+
+        <section id="panelDias" class="panel mb-4 hidden">
+          <h2 class="text-xl font-semibold">Ventas por día</h2>
+          <p id="lecturaDia" class="text-sm text-gray-600 mb-2"></p>
+          <div class="relative">
+            <span id="maximoDia" class="absolute -top-1 right-0 -translate-y-full text-xs text-gray-500"></span>
+            <div id="columnas" class="flex h-36 border-t border-b border-gray-200"></div>
+          </div>
+          <div id="etiquetasDia" class="flex text-xs text-gray-500 mt-1"></div>
+          <details class="mt-3 text-sm">
+            <summary class="cursor-pointer text-gray-600">Ver como tabla</summary>
+            <table class="mt-2 w-full max-w-xs"><thead><tr class="text-left text-gray-500"><th class="font-medium">Día</th><th class="font-medium text-right">Vendido</th></tr></thead><tbody id="tablaDias"></tbody></table>
+          </details>
+        </section>
+
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <section class="panel"><h2 class="text-xl font-semibold mb-3">Por medio de pago</h2><div id="medios" class="space-y-3"></div></section>
+          <section class="panel"><h2 class="text-xl font-semibold mb-3">Más vendidos (unidades)</h2><div id="masVendidos" class="space-y-3"></div></section>
+        </div>
+
+        <h2 class="text-2xl font-semibold mb-3">Historial</h2>
+        <section id="historial" class="space-y-2"></section>
+        <button id="verMas" class="hidden mx-auto mt-4 px-6 py-3 bg-white border border-gray-300 hover:bg-gray-100 rounded-lg text-sm font-medium">Ver más ventas</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="anular" class="w-full max-w-md rounded-2xl p-0 shadow-xl" aria-labelledby="tituloAnular">
+    <form id="formAnular" class="p-5 text-sm">
+      <h2 id="tituloAnular" class="text-2xl font-semibold mb-1">Anular venta</h2>
+      <p id="ventaAnular" class="text-gray-600 mb-4"></p>
+      <fieldset class="flex gap-5 mb-4">
+        <legend class="mb-1 font-medium">Marcar como</legend>
+        <label class="flex items-center gap-2"><input type="radio" name="tipo" value="erronea" required> Errónea</label>
+        <label class="flex items-center gap-2"><input type="radio" name="tipo" value="devuelta"> Devuelta</label>
+      </fieldset>
+      <label class="block mb-4 font-medium">Motivo
+        <textarea id="motivo" class="campo w-full mt-1 font-normal" rows="2" maxlength="200" required></textarea>
+      </label>
+      <label class="flex items-start gap-2 mb-2"><input id="reponer" type="checkbox" class="mt-1" checked> <span>Devolver los productos al stock<br><span class="text-gray-500">Desmárcalo si el producto volvió dañado o abierto.</span></span></label>
+      <p class="text-gray-500 mb-4">La venta queda en el historial. Esto no se puede deshacer.</p>
+      <p id="errorAnular" role="alert" class="hidden mb-4 p-3 bg-red-50 text-red-700 rounded-lg"></p>
+      <div class="flex gap-3">
+        <button type="button" id="cancelarAnular" class="px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium">Cancelar</button>
+        <button type="submit" id="confirmarAnular" class="flex-1 px-4 py-3 bg-red-700 hover:bg-red-800 text-white rounded-lg font-medium">Anular venta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="reportes.js"></script>
+</body>
+</html>

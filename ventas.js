@@ -1,9 +1,9 @@
 import { db, protegerPagina } from "./auth.js";
 import { cargarCatalogo, filtrarProductos, llenarFiltro } from "./catalogo.js";
-import { MEDIOS_PAGO, ErrorVenta, calcularTotal, nuevoIdVenta, redondear, registrarVenta } from "./ventas-datos.js";
+import { MEDIOS_PAGO, ErrorVenta, calcularTotal, enlaceWhatsApp, nuevoIdVenta, redondear, registrarVenta, soles, textoVenta }
+  from "./ventas-datos.js";
 
 const $ = (id) => document.getElementById(id);
-const soles = (monto) => `S/ ${Number(monto || 0).toFixed(2)}`;
 const POR_PAGINA = 48;
 
 let personal;
@@ -212,31 +212,6 @@ async function confirmarVenta(evento) {
   // Se refresca el stock tanto si se vendió como si faltó stock
   await actualizarCatalogo().catch(console.error);
   pintarCarrito();
-}
-
-function textoVenta(venta) {
-  const fecha = (venta.fechaVenta?.toDate?.() || new Date())
-    .toLocaleString("es-PE", { dateStyle: "short", timeStyle: "short" });
-  return [
-    "*LizaChick Store*",
-    `Nota de venta ${venta.numeroFactura}`,
-    fecha,
-    `Cliente: ${venta.clienteNombre}`,
-    "",
-    ...venta.detalles.map(d => `${d.cantidad} x ${d.productoNombre} - ${soles(d.subtotal)}`),
-    "",
-    `*Total: ${soles(venta.total)}*`,
-    `Pago: ${venta.medioPago}${venta.delivery ? " · Delivery" : ""}`,
-    "",
-    "¡Gracias por tu compra!"
-  ].join("\n");
-}
-
-// Los celulares de Perú (9 dígitos) necesitan el prefijo 51. Sin número, WhatsApp pide elegir el contacto.
-function enlaceWhatsApp(celular, texto) {
-  const digitos = (celular || "").replace(/\D/g, "");
-  const numero = /^9\d{8}$/.test(digitos) ? `51${digitos}` : digitos.length >= 10 ? digitos : "";
-  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 }
 
 function mostrarComprobante(venta) {
