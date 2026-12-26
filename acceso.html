@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso del personal | LizaChick Store</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: 'Jost', sans-serif; background: #faf8f5; color: #1a1a2e; }
+    h1 { font-family: 'Cormorant Garamond', serif; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-lg p-8 text-center">
+    <img src="https://storage.googleapis.com/lizaimagenes/lizachick.png" alt="LizaChick Store" class="h-20 w-20 object-contain mx-auto mb-4">
+
+    <section id="vistaCargando">
+      <div class="loading-spinner mx-auto mb-3"></div>
+      <p class="text-gray-600">Verificando sesión...</p>
+    </section>
+
+    <section id="vistaLogin" class="hidden">
+      <h1 class="text-3xl font-semibold mb-2">Acceso del personal</h1>
+      <p class="text-gray-600 text-sm mb-6">Ingresa con la cuenta de Google que registró el administrador.</p>
+      <button id="btnGoogle" class="w-full px-4 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-medium">
+        Ingresar con Google
+      </button>
+    </section>
+
+    <section id="vistaPanel" class="hidden">
+      <h1 class="text-3xl font-semibold mb-1">Hola, <span id="nombre"></span></h1>
+      <p class="text-gray-500 text-sm mb-6"><span id="correo"></span> · <span id="rol"></span></p>
+      <!-- Los accesos a ventas, reportes y productos se activan al crear cada página -->
+      <ul class="space-y-2 mb-6 text-left">
+        <li class="flex justify-between p-3 border border-gray-200 rounded-lg text-gray-500">🛒 Ventas <span class="text-sm">Próximamente</span></li>
+        <li class="flex justify-between p-3 border border-gray-200 rounded-lg text-gray-500">📊 Reportes <span class="text-sm">Próximamente</span></li>
+        <li data-solo-admin class="hidden flex justify-between p-3 border border-gray-200 rounded-lg text-gray-500">➕ Agregar producto <span class="text-sm">Próximamente</span></li>
+      </ul>
+      <button id="btnSalir" class="w-full px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium">
+        Cerrar sesión
+      </button>
+    </section>
+
+    <p id="mensaje" role="alert" class="hidden mt-5 p-3 bg-red-50 text-red-700 text-sm rounded-lg"></p>
+    <a href="index.html" class="inline-block mt-6 text-sm text-gray-500 hover:text-gray-800">← Volver a la tienda</a>
+  </main>
+
+  <script type="module">
+    import { iniciarSesion, cerrarSesion, obtenerPersonal, alCambiarSesion } from "./auth.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    function mostrarVista(id) {
+      ["vistaCargando", "vistaLogin", "vistaPanel"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function mostrarMensaje(texto) {
+      $("mensaje").textContent = texto;
+      $("mensaje").classList.toggle("hidden", !texto);
+    }
+
+    const ERRORES = {
+      "auth/popup-closed-by-user": "Cerraste la ventana de Google antes de terminar.",
+      "auth/cancelled-popup-request": "",
+      "auth/popup-blocked": "El navegador bloqueó la ventana de Google. Permite las ventanas emergentes e intenta de nuevo.",
+      "auth/unauthorized-domain": "Este dominio no está autorizado en Firebase Authentication.",
+      "auth/operation-not-allowed": "El ingreso con Google no está activado en Firebase.",
+      "auth/network-request-failed": "Sin conexión. Revisa tu internet e intenta de nuevo."
+    };
+
+    $("btnGoogle").addEventListener("click", async () => {
+      mostrarMensaje("");
+      $("btnGoogle").disabled = true;
+      try {
+        await iniciarSesion();
+      } catch (error) {
+        console.error(error);
+        mostrarMensaje(ERRORES[error.code] ?? "No se pudo ingresar. Intenta de nuevo.");
+      } finally {
+        $("btnGoogle").disabled = false;
+      }
+    });
+
+    $("btnSalir").addEventListener("click", () => {
+      mostrarMensaje("");
+      cerrarSesion();
+    });
+
+    alCambiarSesion(async (usuario) => {
+      if (!usuario) return mostrarVista("vistaLogin");
+
+      mostrarVista("vistaCargando");
+      try {
+        const personal = await obtenerPersonal(usuario);
+        if (!personal) {
+          mostrarMensaje(`La cuenta ${usuario.email} no tiene acceso. Pide al administrador que la registre.`);
+          return await cerrarSesion();
+        }
+        mostrarMensaje("");
+        $("nombre").textContent = personal.nombre;
+        $("correo").textContent = personal.correo;
+        $("rol").textContent = personal.rol === "admin" ? "Administrador" : "Vendedor";
+        document.querySelectorAll("[data-solo-admin]").forEach(e => e.classList.toggle("hidden", personal.rol !== "admin"));
+        mostrarVista("vistaPanel");
+      } catch (error) {
+        console.error(error);
+        mostrarMensaje("No se pudieron verificar tus permisos. Revisa tu conexión e intenta de nuevo.");
+        await cerrarSesion();
+      }
+    });
+  </script>
+</body>
+</html>
