@@ -17,6 +17,11 @@
     .campo { width: 100%; padding: .65rem .75rem; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; }
     .campo:focus { border-color: #6b7280; box-shadow: 0 0 0 3px #f3f4f6; }
     label .campo { margin-top: .25rem; }
+    .boton-foto { position: relative; padding: .5rem .75rem; border: 1px solid #d1d5db; border-radius: .5rem; cursor: pointer; font-weight: 500; }
+    .boton-foto:hover { background: #f3f4f6; }
+    .boton-foto:focus-within { border-color: #6b7280; box-shadow: 0 0 0 3px #e5e7eb; }
+    /* En PC "capture" no abre la cámara, así que el botón solo aparece en celulares y tablets */
+    @media not all and (any-pointer: coarse) { .solo-tactil { display: none; } }
     dialog::backdrop { background: rgba(0, 0, 0, .5); }
   </style>
 </head>
@@ -65,10 +70,14 @@
       <h2 id="tituloEditor" class="text-2xl font-semibold mb-4"></h2>
       <div class="flex items-center gap-4 mb-4">
         <img id="vistaFoto" src="sin-imagen.svg" alt="Foto del producto" class="w-24 h-24 object-cover rounded-lg bg-gray-100 border border-gray-200">
-        <label class="flex-1 min-w-0">Foto (opcional)
-          <input id="foto" type="file" accept="image/*" class="block w-full mt-1 text-xs">
-          <span class="text-xs text-gray-500">Se reduce automáticamente antes de subirla.</span>
-        </label>
+        <div class="flex-1 min-w-0">
+          <p>Foto (opcional)</p>
+          <div class="flex flex-wrap gap-2 my-1.5">
+            <label class="boton-foto solo-tactil">📷 Tomar foto<input id="fotoCamara" type="file" accept="image/*" capture="environment" class="sr-only"></label>
+            <label class="boton-foto">🖼️ Elegir foto<input id="foto" type="file" accept="image/*" class="sr-only"></label>
+          </div>
+          <p class="text-xs text-gray-500">Se reduce automáticamente antes de subirla.</p>
+        </div>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <label class="col-span-2">Nombre *<input name="nombre" class="campo" required maxlength="150" autocomplete="off"></label>

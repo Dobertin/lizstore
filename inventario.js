@@ -99,6 +99,7 @@ function fila(p) {
 function abrirEditor(id, original) {
   edicion = { id, original, foto: null, fotoUrl: null };
   $("formProducto").reset();
+  $("guardar").disabled = false;
   mostrarError("errorEditor", "");
   $("tituloEditor").textContent = original ? "Editar producto" : "Nuevo producto";
   $("vistaFoto").src = original?.imagenUrl || SIN_FOTO;
@@ -123,9 +124,10 @@ async function abrirEdicion(id) {
   ocupado = false;
 }
 
-async function elegirFoto() {
-  const archivo = $("foto").files[0];
+async function elegirFoto(entrada) {
+  const archivo = entrada.files[0];
   const actual = edicion;
+  actual.archivo = archivo;
   actual.foto = actual.fotoUrl = null;
   mostrarError("errorEditor", "");
   $("vistaFoto").src = actual.original?.imagenUrl || SIN_FOTO;
@@ -133,15 +135,15 @@ async function elegirFoto() {
   $("guardar").disabled = true;
   try {
     const foto = await reducirFoto(archivo);
-    if (actual !== edicion || archivo !== $("foto").files[0]) return;
+    if (actual !== edicion || archivo !== actual.archivo) return;
     actual.foto = foto;
     $("vistaFoto").src = URL.createObjectURL(foto);
   } catch (error) {
     console.error(error);
-    $("foto").value = "";
     mostrarError("errorEditor", "No se pudo leer esa foto. Prueba con una imagen JPG, PNG o WebP.");
   } finally {
-    $("guardar").disabled = false;
+    entrada.value = ""; // permite volver a elegir o tomar la misma foto
+    if (actual === edicion && archivo === actual.archivo) $("guardar").disabled = false;
   }
 }
 
@@ -240,7 +242,7 @@ $("search").addEventListener("input", () => {
 $("verMas").addEventListener("click", () => { visibles += POR_PAGINA; pintarLista(); });
 
 $("nuevo").addEventListener("click", () => abrirEditor(nuevoIdProducto(db), null));
-$("foto").addEventListener("change", elegirFoto);
+["foto", "fotoCamara"].forEach(id => $(id).addEventListener("change", () => elegirFoto($(id))));
 $("vistaFoto").addEventListener("error", () => { if (!$("vistaFoto").src.endsWith(SIN_FOTO)) $("vistaFoto").src = SIN_FOTO; });
 $("formProducto").addEventListener("submit", guardarProducto);
 $("cancelarEditor").addEventListener("click", () => $("editor").close());
