@@ -1,7 +1,8 @@
 // 🔥 Configuración Firebase
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, query, where, orderBy, limit, startAfter, getDocs } 
+    import { getFirestore } 
       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { cargarCatalogo, filtrarProductos, llenarFiltro } from "./catalogo.js";
 
     // 📱 Configuración de WhatsApp
     const WHATSAPP_CONFIG = {
@@ -30,13 +31,9 @@
 
     // Estado de la aplicación
     let estado = {
-      ultimoDoc: null,
-      primerDoc: null,
-      paginaActual: 1,
-      filtrosActivos: {},
-      modoBuffer: false,
-      productosBuffer: [],
-      indiceBuffer: 0
+      catalogo: [],
+      resultados: [],
+      paginaActual: 1
     };
 
     // Elementos del DOM
@@ -81,36 +78,6 @@
     //    FUNCIONES PRINCIPALES
     // =================================
 
-    function construirQuery(direccion = "first") {
-      const productosRef = collection(db, 'productos');
-      const condiciones = [];
-
-      // NUEVO: Filtrar solo productos con stock > 0 en la carga inicial
-      if (direccion === "first" && !estado.filtrosActivos.search) {
-        condiciones.push(where("stock", ">", 0));
-      }
-
-      // Aplicar filtros
-      Object.entries(estado.filtrosActivos).forEach(([key, value]) => {
-        if (value && key !== 'search' && key !== 'orden') {
-          const campo = key === 'categoria' ? 'categoriaNombre' : 
-                       key === 'marca' ? 'marcaNombre' : key;
-          condiciones.push(where(campo, "==", value));
-        }
-      });
-
-      // Ordenamiento
-      condiciones.push(orderBy("precioVenta", estado.filtrosActivos.orden || "asc"));
-
-      // Paginación
-      if (direccion === "next" && estado.ultimoDoc) {
-        condiciones.push(startAfter(estado.ultimoDoc));
-      }
-
-      condiciones.push(limit(CONFIG.PRODUCTOS_POR_PAGINA));
-      return query(productosRef, ...condiciones);
-    }
-
     function obtenerFiltros() {
       return {
         search: elementos.search.value.toLowerCase().trim(),
@@ -121,72 +88,43 @@
       };
     }
 
-    async function realizarBusquedaInteligente(textoBusqueda) {
+    async function cargarProductos() {
       mostrarLoading(true);
-      
       try {
-        const productosRef = collection(db, 'productos');
-        const condiciones = [];
-        
-        // Aplicar filtros (excepto búsqueda)
-        Object.entries(estado.filtrosActivos).forEach(([key, value]) => {
-          if (value && key !== 'search' && key !== 'orden') {
-            const campo = key === 'categoria' ? 'categoriaNombre' : 
-                         key === 'marca' ? 'marcaNombre' : key;
-            condiciones.push(where(campo, "==", value));
-          }
-        });
-        
-        condiciones.push(orderBy("precioVenta", estado.filtrosActivos.orden || "asc"));
-        
-        const q = query(productosRef, ...condiciones);
-        const snapshot = await getDocs(q);
-        
-        // Filtrar en memoria
-        const productosFiltrados = snapshot.docs.filter(doc => {
-          const producto = doc.data();
-          const textosBusqueda = [
-            producto.nombre || '',
-            producto.descripcion || '',
-            producto.categoriaNombre || '',
-            producto.marcaNombre || ''
-          ].map(texto => texto.toLowerCase());
-          
-          return textosBusqueda.some(texto => texto.includes(textoBusqueda));
-        });
-        
-        procesarResultadosBusqueda(productosFiltrados, textoBusqueda);
-        
-      } catch (error) {
-        console.error("Error en búsqueda:", error);
-        mostrarError();
-      } finally {
+        estado.catalogo = await cargarCatalogo(db);
         mostrarLoading(false);
+        llenarFiltro(elementos.categoria, estado.catalogo, "categoriaNombre", '📦 Todas las categorías');
+        llenarFiltro(elementos.marca, estado.catalogo, "marcaNombre", '🏷️ Todas las marcas');
+        llenarFiltro(elementos.genero, estado.catalogo, "genero", '👥 Todos los géneros');
+        aplicarFiltros();
+      } catch (error) {
+        console.error("Error cargando productos:", error);
+        mostrarLoading(false);
+        mostrarError();
       }
     }
 
-    function procesarResultadosBusqueda(productosFiltrados, textoBusqueda) {
-      if (productosFiltrados.length === 0) {
-        mostrarProductosVacios();
-        return;
-      }
-      
-      estado.modoBuffer = true;
-      estado.productosBuffer = productosFiltrados;
-      estado.indiceBuffer = 0;
+    function aplicarFiltros() {
+      const filtros = obtenerFiltros();
+      // Al buscar por texto también aparecen los productos agotados
+      estado.resultados = filtrarProductos(estado.catalogo, { ...filtros, soloConStock: !filtros.search });
       estado.paginaActual = 1;
-      
-      mostrarPaginaBuffer();
-      mostrarNotificacion(`🎉 ${productosFiltrados.length} productos encontrados`, 'success');
+      mostrarPagina();
     }
 
-    function mostrarPaginaBuffer() {
-      const inicio = estado.indiceBuffer;
-      const fin = Math.min(inicio + CONFIG.PRODUCTOS_POR_PAGINA, estado.productosBuffer.length);
-      const productosPagina = estado.productosBuffer.slice(inicio, fin);
-      
-      renderizarProductosBuffer(productosPagina);
-      actualizarEstadoPaginacionBuffer();
+    function mostrarPagina() {
+      const inicio = (estado.paginaActual - 1) * CONFIG.PRODUCTOS_POR_PAGINA;
+      const pagina = estado.resultados.slice(inicio, inicio + CONFIG.PRODUCTOS_POR_PAGINA);
+      const totalPaginas = Math.max(1, Math.ceil(estado.resultados.length / CONFIG.PRODUCTOS_POR_PAGINA));
+
+      elementos.productos.replaceChildren(...pagina.map(crearTarjetaProducto));
+      elementos.productos.classList.toggle("hidden", pagina.length === 0);
+      elementos.noProductos.classList.toggle("hidden", pagina.length > 0);
+
+      elementos.prev.disabled = estado.paginaActual <= 1;
+      elementos.next.disabled = estado.paginaActual >= totalPaginas;
+      elementos.paginaActual.textContent = estado.paginaActual;
+      elementos.totalPaginas.textContent = totalPaginas;
     }
 
     function crearTarjetaProducto(producto) {
@@ -266,69 +204,6 @@
           // ` : ''}
     }
 
-    async function renderizarProductos(docs) {
-      elementos.productos.innerHTML = "";
-
-      let docsFiltrados = docs;
-      if (estado.filtrosActivos.search) {
-        docsFiltrados = docs.filter(doc => {
-          const producto = doc.data();
-          const textosBusqueda = [
-            producto.nombre || '',
-            producto.descripcion || '',
-            producto.categoriaNombre || '',
-            producto.marcaNombre || ''
-          ].map(texto => texto.toLowerCase());
-          
-          return textosBusqueda.some(texto => texto.includes(estado.filtrosActivos.search));
-        });
-      }
-
-      if (docsFiltrados.length === 0) {
-        if (estado.filtrosActivos.search) {
-          await realizarBusquedaInteligente(estado.filtrosActivos.search);
-          return;
-        }
-        mostrarProductosVacios();
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      
-      docsFiltrados.forEach(doc => {
-        const producto = doc.data();
-        producto.id = doc.id;
-        const card = crearTarjetaProducto(producto);
-        fragment.appendChild(card);
-      });
-
-      elementos.productos.appendChild(fragment);
-      elementos.noProductos.classList.add("hidden");
-      elementos.productos.classList.remove("hidden");
-    }
-
-    async function renderizarProductosBuffer(docs) {
-      elementos.productos.innerHTML = "";
-
-      if (docs.length === 0) {
-        mostrarProductosVacios();
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      
-      docs.forEach(doc => {
-        const producto = doc.data();
-        producto.id = doc.id;
-        const card = crearTarjetaProducto(producto);
-        fragment.appendChild(card);
-      });
-
-      elementos.productos.appendChild(fragment);
-      elementos.noProductos.classList.add("hidden");
-      elementos.productos.classList.remove("hidden");
-    }
-
     // =================================
     //    FUNCIONES DE UTILIDAD
     // =================================
@@ -339,18 +214,13 @@
       elementos.noProductos.classList.add("hidden");
     }
 
-    function mostrarProductosVacios() {
-      elementos.productos.classList.add("hidden");
-      elementos.noProductos.classList.remove("hidden");
-    }
-
     function mostrarError() {
       elementos.productos.innerHTML = `
         <div class="col-span-full text-center py-12">
           <div class="text-6xl mb-4">⚠️</div>
           <h3 class="text-xl font-semibold text-red-600 mb-2">Error al cargar productos</h3>
           <p class="text-gray-500">Por favor, intenta de nuevo más tarde</p>
-          <button onclick="window.cargarProductos('reset')" class="mt-4 px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors">
+          <button onclick="window.cargarProductos()" class="mt-4 px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors">
             🔄 Reintentar
           </button>
         </div>
@@ -398,109 +268,6 @@
       };
     }
 
-    function resetearPaginacion() {
-      estado.ultimoDoc = null;
-      estado.primerDoc = null;
-      estado.paginaActual = 1;
-      estado.modoBuffer = false;
-      estado.productosBuffer = [];
-      estado.indiceBuffer = 0;
-      
-      elementos.paginaActual.textContent = estado.paginaActual;
-      cargarProductos("reset");
-    }
-
-    function actualizarEstadoPaginacion(cantidadDocs) {
-      elementos.prev.disabled = estado.paginaActual <= 1;
-      elementos.next.disabled = cantidadDocs < CONFIG.PRODUCTOS_POR_PAGINA;
-      elementos.paginaActual.textContent = estado.paginaActual;
-      // Para paginación normal (sin buffer), no podemos saber el total exacto
-      // así que mostramos "?" o un estimado
-      elementos.totalPaginas.textContent = cantidadDocs < CONFIG.PRODUCTOS_POR_PAGINA ? estado.paginaActual : "?";
-    }
-
-    function actualizarEstadoPaginacionBuffer() {
-      const totalPaginas = Math.ceil(estado.productosBuffer.length / CONFIG.PRODUCTOS_POR_PAGINA);
-      
-      elementos.prev.disabled = estado.paginaActual <= 1;
-      elementos.next.disabled = estado.paginaActual >= totalPaginas;
-      elementos.paginaActual.textContent = estado.paginaActual;
-      elementos.totalPaginas.textContent = totalPaginas;
-    }
-
-    async function cargarProductos(direccion = "first") {
-      // Manejar modo buffer
-      if (estado.modoBuffer && direccion !== "reset" && direccion !== "first") {
-        navegarBuffer(direccion);
-        return;
-      }
-      
-      // Resetear buffer si es necesario
-      if (estado.modoBuffer && (direccion === "reset" || direccion === "first")) {
-        estado.modoBuffer = false;
-        estado.productosBuffer = [];
-        estado.indiceBuffer = 0;
-      }
-      
-      mostrarLoading(true);
-      
-      try {
-        if (direccion === "first" || direccion === "reset") {
-          estado.filtrosActivos = obtenerFiltros();
-          estado.paginaActual = 1;
-          estado.ultimoDoc = null;
-          estado.primerDoc = null;
-        }
-
-        const q = construirQuery(direccion);
-        const snapshot = await getDocs(q);
-
-        if (snapshot.empty) {
-          if (direccion === "first" || direccion === "reset") {
-            mostrarProductosVacios();
-          }
-          return;
-        }
-
-        estado.primerDoc = snapshot.docs[0];
-        estado.ultimoDoc = snapshot.docs[snapshot.docs.length - 1];
-
-        if (direccion === "next") {
-          estado.paginaActual++;
-        } else if (direccion === "prev") {
-          estado.paginaActual--;
-        }
-
-        await renderizarProductos(snapshot.docs);
-        actualizarEstadoPaginacion(snapshot.docs.length);
-        
-      } catch (error) {
-        console.error("Error cargando productos:", error);
-        mostrarError();
-        mostrarNotificacion('❌ Error al cargar productos', 'error');
-      } finally {
-        mostrarLoading(false);
-      }
-    }
-
-    function navegarBuffer(direccion) {
-      if (direccion === "next") {
-        const siguienteIndice = estado.indiceBuffer + CONFIG.PRODUCTOS_POR_PAGINA;
-        if (siguienteIndice < estado.productosBuffer.length) {
-          estado.indiceBuffer = siguienteIndice;
-          estado.paginaActual++;
-          mostrarPaginaBuffer();
-        }
-      } else if (direccion === "prev") {
-        const anteriorIndice = estado.indiceBuffer - CONFIG.PRODUCTOS_POR_PAGINA;
-        if (anteriorIndice >= 0) {
-          estado.indiceBuffer = anteriorIndice;
-          estado.paginaActual--;
-          mostrarPaginaBuffer();
-        }
-      }
-    }
-
     function limpiarFiltros() {
       elementos.search.value = "";
       elementos.categoria.value = "";
@@ -508,53 +275,7 @@
       elementos.genero.value = "";
       elementos.orden.value = "asc";
       
-      resetearPaginacion();
-    }
-
-    async function cargarOpcionesFiltros() {
-      try {
-        const productosRef = collection(db, "productos");
-        const snapshot = await getDocs(productosRef);
-        
-        const opciones = {
-          categorias: new Set(),
-          marcas: new Set(),
-          generos: new Set()
-        };
-        
-        snapshot.docs.forEach(doc => {
-          const data = doc.data();
-          if (data.categoriaNombre) opciones.categorias.add(data.categoriaNombre);
-          if (data.marcaNombre) opciones.marcas.add(data.marcaNombre);
-          if (data.genero) opciones.generos.add(data.genero);
-        });
-        
-        const llenarSelect = (select, opciones, placeholder) => {
-          const fragment = document.createDocumentFragment();
-          
-          const defaultOption = document.createElement('option');
-          defaultOption.value = '';
-          defaultOption.textContent = placeholder;
-          fragment.appendChild(defaultOption);
-          
-          [...opciones].sort().forEach(opcion => {
-            const option = document.createElement('option');
-            option.value = opcion;
-            option.textContent = opcion;
-            fragment.appendChild(option);
-          });
-          
-          select.innerHTML = '';
-          select.appendChild(fragment);
-        };
-        
-        llenarSelect(elementos.categoria, opciones.categorias, '📦 Todas las categorías');
-        llenarSelect(elementos.marca, opciones.marcas, '🏷️ Todas las marcas');
-        llenarSelect(elementos.genero, opciones.generos, '👥 Todos los géneros');
-        
-      } catch (error) {
-        console.error("Error cargando opciones de filtros:", error);
-      }
+      aplicarFiltros();
     }
 
     // =================================
@@ -616,56 +337,30 @@
     // =================================
 
     function configurarEventListeners() {
-      const manejarBusqueda = debounce(async (e) => {
-        const textoBusqueda = e.target.value.toLowerCase().trim();
-        
-        if (textoBusqueda === '') {
-          resetearPaginacion();
-          return;
+      elementos.search.addEventListener("input", debounce(() => {
+        aplicarFiltros();
+        if (elementos.search.value.trim() && estado.resultados.length > 0) {
+          mostrarNotificacion(`🎉 ${estado.resultados.length} productos encontrados`, 'success');
         }
-        
-        estado.filtrosActivos = obtenerFiltros();
-        await realizarBusquedaInteligente(textoBusqueda);
-      }, CONFIG.DEBOUNCE_DELAY);
-      
-      elementos.search.addEventListener("input", manejarBusqueda);
-      
-      const manejarCambioFiltro = () => {
-        resetearPaginacion();
-      };
-      
-      elementos.categoria.addEventListener("change", manejarCambioFiltro);
-      elementos.marca.addEventListener("change", manejarCambioFiltro);
-      elementos.genero.addEventListener("change", manejarCambioFiltro);
-      
-      elementos.orden.addEventListener("change", () => {
-        if (estado.modoBuffer) {
-          const orden = elementos.orden.value;
-          estado.productosBuffer.sort((a, b) => {
-            const precioA = a.data().precioVenta;
-            const precioB = b.data().precioVenta;
-            return orden === "asc" ? precioA - precioB : precioB - precioA;
-          });
-          estado.indiceBuffer = 0;
-          estado.paginaActual = 1;
-          mostrarPaginaBuffer();
-        } else {
-          resetearPaginacion();
-        }
-      });
-      
+      }, CONFIG.DEBOUNCE_DELAY));
+
+      [elementos.categoria, elementos.marca, elementos.genero, elementos.orden]
+        .forEach(select => select.addEventListener("change", aplicarFiltros));
+
       elementos.clearFilters.addEventListener("click", limpiarFiltros);
 
       elementos.next.addEventListener("click", () => {
         if (!elementos.next.disabled) {
-          cargarProductos("next");
+          estado.paginaActual++;
+          mostrarPagina();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
 
       elementos.prev.addEventListener("click", () => {
         if (!elementos.prev.disabled && estado.paginaActual > 1) {
-          cargarProductos("prev");
+          estado.paginaActual--;
+          mostrarPagina();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
@@ -675,22 +370,9 @@
     //    INICIALIZACIÓN
     // =================================
 
-    async function inicializarApp() {
-      try {
-        mostrarLoading(true);
-        
-        configurarEventListeners();
-        await cargarOpcionesFiltros();
-        
-        estado.filtrosActivos = obtenerFiltros();
-        await cargarProductos("first");
-        
-      } catch (error) {
-        console.error("❌ Error inicializando app:", error);
-        mostrarError();
-      } finally {
-        mostrarLoading(false);
-      }
+    function inicializarApp() {
+      configurarEventListeners();
+      cargarProductos();
     }
 
     // Inicializar

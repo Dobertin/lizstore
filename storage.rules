@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function esAdmin() {
+      let p = firestore.get(/databases/(default)/documents/personal/$(request.auth.token.email.lower())).data;
+      return p.activo == true && p.rol == 'admin';
+    }
+
+    match /productos/{archivo} {
+      allow get: if true;
+      // Solo el administrador sube fotos nuevas, de hasta 5 MB.
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && esAdmin();
+    }
+  }
+}

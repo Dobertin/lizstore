@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function correo() {
+      return request.auth.token.email.lower();
+    }
+    function tieneRol(roles) {
+      let p = get(/databases/$(database)/documents/personal/$(correo())).data;
+      return p.activo == true && p.rol in roles;
+    }
+    function logueado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function esAdmin() {
+      return logueado() && tieneRol(['admin']);
+    }
+    function esPersonal() {
+      return logueado() && tieneRol(['admin', 'vendedor']);
+    }
+    function cambiados() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    match /productos/{id} {
+      allow read: if true;
+      allow create: if esAdmin();
+      // El vendedor solo puede descontar stock, nunca por debajo de 0.
+      allow update: if (cambiados().hasOnly(['stock', 'actualizado'])
+            && request.resource.data.actualizado == request.time
+            && request.resource.data.stock is int
+            && request.resource.data.stock >= 0
+            && request.resource.data.stock < resource.data.stock
+            && esPersonal())
+        || esAdmin();
+    }
+
+    match /ventas/{id} {
+      allow read: if esPersonal();
+      allow create: if esPersonal()
+        && request.resource.data.usuarioCorreo == correo()
+        && request.resource.data.fechaVenta == request.time
+        && request.resource.data.estadoVenta == 'valida';
+      allow update: if esAdmin()
+        && resource.data.get('estadoVenta', 'valida') == 'valida'
+        && request.resource.data.estadoVenta in ['erronea', 'devuelta']
+        && request.resource.data.anuladoPor == correo()
+        && cambiados().hasOnly(['estado', 'estadoVenta', 'motivoAnulacion',
+                                'anuladoPor', 'fechaAnulacion']);
+    }
+
+    match /comprobante/{id} {
+      allow read: if esPersonal();
+      allow update: if esPersonal()
+        && cambiados().hasOnly(['correlativo', 'corrComprobante']);
+    }
+
+    match /personal/{email} {
+      allow get: if logueado() && (email == correo() || esAdmin());
+      allow list, write: if esAdmin();
+    }
+  }
+}
