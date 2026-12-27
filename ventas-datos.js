@@ -4,6 +4,8 @@ import { collection, doc, getDocsFromServer, orderBy, query, runTransaction, ser
 
 export const MEDIOS_PAGO = ["Efectivo", "Yape", "Plin", "Transferencia", "Tarjeta"];
 
+const ENLACE_RESENA = "https://g.page/r/CWcybsT_5c3KECE/review";
+
 export const soles = (monto) => `S/ ${Number(monto || 0).toFixed(2)}`;
 
 export const redondear = (monto) => Math.round((monto + Number.EPSILON) * 100) / 100;
@@ -113,7 +115,8 @@ export function textoVenta(venta) {
     `*Total: ${soles(venta.total)}*`,
     `Pago: ${venta.medioPago}${venta.delivery ? " · Delivery" : ""}`,
     "",
-    "¡Gracias por tu compra!"
+    "¡Gracias por tu compra!",
+    `Cuéntanos cómo te fue: ${ENLACE_RESENA}`
   ].join("\n");
 }
 
