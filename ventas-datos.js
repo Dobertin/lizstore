@@ -4,7 +4,7 @@ import { collection, doc, getDocsFromServer, orderBy, query, runTransaction, ser
 
 export const MEDIOS_PAGO = ["Efectivo", "Yape", "Plin", "Transferencia", "Tarjeta"];
 
-const ENLACE_RESENA = "https://g.page/r/CWcybsT_5c3KECE/review";
+export const ENLACE_RESENA = "https://g.page/r/CWcybsT_5c3KECE/review";
 
 export const soles = (monto) => `S/ ${Number(monto || 0).toFixed(2)}`;
 
@@ -102,7 +102,7 @@ function intentarVenta(db, { idVenta, personal, items, cliente, celular, medioPa
 
 // Mensaje con el detalle de la venta para enviar al cliente.
 export function textoVenta(venta) {
-  const fecha = (venta.fechaVenta?.toDate?.() || new Date())
+  const fecha = (venta.fechaVenta?.toDate?.() || venta.fechaVenta || new Date())
     .toLocaleString("es-PE", { dateStyle: "short", timeStyle: "short" });
   return [
     "*LizaChick Store*",

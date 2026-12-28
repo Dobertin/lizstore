@@ -1,6 +1,7 @@
 import { db, protegerPagina } from "./auth.js";
-import { ErrorVenta, anularVenta, enlaceWhatsApp, esValida, leerVentas, rangoPeriodo, resumirVentas, soles, textoVenta }
+import { ErrorVenta, anularVenta, esValida, leerVentas, rangoPeriodo, resumirVentas, soles }
   from "./ventas-datos.js";
+import { conectarEnvio } from "./comprobante-pdf.js";
 
 const $ = (id) => document.getElementById(id);
 const POR_PAGINA = 30;
@@ -157,11 +158,13 @@ function filaVenta(venta) {
   if (venta.observaciones) detalle.append(crear("p", { className: "text-gray-600", textContent: `Observaciones: ${venta.observaciones}` }));
 
   if (valida) {
-    const acciones = crear("div", { className: "flex gap-5 pt-2" },
-      crear("a", {
-        href: enlaceWhatsApp(venta.clienteCelular, textoVenta(venta)), target: "_blank", rel: "noopener",
-        className: "text-green-700 underline", textContent: "Enviar por WhatsApp"
-      }));
+    const whatsapp = crear("a", {
+      target: "_blank", rel: "noopener", className: "text-green-700 underline", textContent: "WhatsApp + PDF"
+    });
+    const compartir = crear("button", { className: "text-green-700 underline", textContent: "Compartir PDF" });
+    const descarga = crear("button", { className: "text-gray-700 underline", textContent: "Descargar PDF" });
+    conectarEnvio(venta, { whatsapp, compartir, descarga }, (mensaje) => mostrarError("error", mensaje));
+    const acciones = crear("div", { className: "flex flex-wrap gap-x-5 gap-y-2 pt-2" }, whatsapp, compartir, descarga);
     if (personal.rol === "admin") acciones.append(crear("button", {
       className: "text-red-700 underline", textContent: "Anular", onclick: () => abrirAnular(venta)
     }));

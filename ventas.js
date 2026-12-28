@@ -1,7 +1,8 @@
 import { db, protegerPagina } from "./auth.js";
 import { cargarCatalogo, filtrarProductos, llenarFiltro } from "./catalogo.js";
-import { MEDIOS_PAGO, ErrorVenta, calcularTotal, enlaceWhatsApp, nuevoIdVenta, redondear, registrarVenta, soles, textoVenta }
+import { MEDIOS_PAGO, ErrorVenta, calcularTotal, nuevoIdVenta, redondear, registrarVenta, soles, textoVenta }
   from "./ventas-datos.js";
+import { conectarEnvio } from "./comprobante-pdf.js";
 
 const $ = (id) => document.getElementById(id);
 const POR_PAGINA = 48;
@@ -215,10 +216,15 @@ async function confirmarVenta(evento) {
 }
 
 function mostrarComprobante(venta) {
-  const texto = textoVenta(venta);
   $("tituloComprobante").textContent = venta.yaRegistrada ? "La venta ya estaba registrada" : "Venta registrada";
-  $("textoComprobante").textContent = texto.replaceAll("*", "");
-  $("enviarWhatsApp").href = enlaceWhatsApp(venta.clienteCelular, texto);
+  $("textoComprobante").textContent = textoVenta(venta).replaceAll("*", "");
+  // El aviso flotante queda detrás del diálogo: el error se muestra dentro.
+  const mostrarErrorPdf = (mensaje) => {
+    $("errorPdf").textContent = mensaje;
+    $("errorPdf").classList.toggle("hidden", !mensaje);
+  };
+  mostrarErrorPdf("");
+  conectarEnvio(venta, { whatsapp: $("enviarWhatsApp"), compartir: $("compartirPdf"), descarga: $("descargarPdf") }, mostrarErrorPdf);
   $("comprobante").showModal();
 }
 

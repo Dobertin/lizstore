@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" integrity="sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css">
   <style>
     body { font-family: 'Jost', sans-serif; }
@@ -112,7 +113,11 @@
     <div class="p-5">
       <h2 id="tituloComprobante" class="text-2xl font-semibold mb-3">Venta registrada</h2>
       <pre id="textoComprobante" class="whitespace-pre-wrap break-words bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm mb-4" style="font-family:inherit"></pre>
-      <a id="enviarWhatsApp" target="_blank" rel="noopener" class="block text-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium mb-2">Enviar por WhatsApp</a>
+      <a id="enviarWhatsApp" target="_blank" rel="noopener" class="block text-center px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium mb-1">Abrir WhatsApp y descargar PDF</a>
+      <p class="text-xs text-gray-500 text-center mb-3">El PDF se descarga para que lo adjuntes en el chat.</p>
+      <button id="compartirPdf" class="w-full px-4 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-lg font-medium mb-2">Compartir PDF directamente</button>
+      <button id="descargarPdf" class="w-full px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium mb-2">Solo descargar PDF</button>
+      <p id="errorPdf" role="alert" class="hidden mb-2 p-3 bg-red-50 text-red-700 text-sm rounded-lg"></p>
       <button id="otraVenta" class="w-full px-4 py-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium">Nueva venta</button>
     </div>
   </dialog>

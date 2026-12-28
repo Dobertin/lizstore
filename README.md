@@ -13,7 +13,7 @@ Es HTML, CSS y JavaScript sin compilación, publicado con GitHub Pages desde la 
 | `index.html` | Presentación, ubicación y contacto | Todos |
 | `productos.html` | Catálogo con búsqueda, filtros y consulta por WhatsApp | Todos |
 | `acceso.html` | Ingreso con Google y menú interno. No está enlazada desde la tienda | Personal registrado |
-| `ventas.html` | Carrito, registro de venta y nota por WhatsApp | Vendedor y administrador |
+| `ventas.html` | Carrito, registro de venta y nota en PDF y por WhatsApp | Vendedor y administrador |
 | `inventario.html` | Agregar y editar productos, fotos, y renombrar categorías o marcas | Administrador |
 | `reportes.html` | Totales por día, semana y mes, historial y anulaciones | Vendedor y administrador; solo el administrador anula |
 
@@ -27,6 +27,7 @@ Es HTML, CSS y JavaScript sin compilación, publicado con GitHub Pages desde la 
 | `auth.js` | Sesión y roles. `protegerPagina()` cierra las páginas internas |
 | `catalogo.js` | Lectura de productos con copia en el navegador, filtros |
 | `ventas-datos.js` | Registrar, leer, resumir y anular ventas |
+| `comprobante-pdf.js` | Nota de venta en PDF (con jsPDF): descargar, compartir y abrir WhatsApp |
 | `productos-datos.js` | Crear y editar productos, renombrar categorías y marcas |
 | `imagenes.js` | Reducir fotos (máximo 1000 px) y subirlas a Storage |
 | `script.js`, `ventas.js`, `reportes.js`, `inventario.js` | Interfaz de cada página |
